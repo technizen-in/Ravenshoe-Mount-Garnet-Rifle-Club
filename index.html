@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ravenshoe / Mount Garnet Rifle Club</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap');
+
+:root{
+    --dark:#151917;
+    --dark2:#202722;
+    --green:#4d684c;
+    --green2:#71866b;
+    --cream:#f3f0e8;
+    --gold:#c49a52;
+    --text:#68706a;
+    --white:#fff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--cream);
+    color:var(--dark);
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:90%;
+    max-width:1180px;
+    margin:auto;
+}
+
+/* NAV */
+
+nav{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:20;
+    padding:22px 0;
+    color:#fff;
+}
+
+.nav-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:22px;
+    line-height:1.05;
+    letter-spacing:.5px;
+}
+
+.logo span{
+    display:block;
+    font-family:'DM Sans',sans-serif;
+    font-size:9px;
+    letter-spacing:2.5px;
+    margin-top:5px;
+    opacity:.75;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    align-items:center;
+}
+
+.nav-links a{
+    font-size:14px;
+    font-weight:600;
+}
+
+.nav-contact{
+    border:1px solid rgba(255,255,255,.65);
+    padding:10px 18px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:720px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+
+    background:
+        linear-gradient(90deg,
+        rgba(13,18,15,.94) 0%,
+        rgba(22,29,24,.84) 48%,
+        rgba(25,31,26,.28) 100%),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85')
+        center/cover;
+}
+
+.hero-content{
+    max-width:700px;
+    padding-top:60px;
+    color:#fff;
+}
+
+.eyebrow{
+    color:#d5b16e;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(52px,7vw,82px);
+    line-height:1;
+    letter-spacing:.5px;
+    margin-bottom:24px;
+}
+
+.hero p{
+    max-width:600px;
+    color:rgba(255,255,255,.82);
+    font-size:18px;
+    margin-bottom:32px;
+}
+
+.buttons{
+    display:flex;
+    gap:13px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    padding:14px 24px;
+    font-size:14px;
+    font-weight:700;
+    border-radius:3px;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:var(--gold);
+    color:#fff;
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+    filter:brightness(.94);
+}
+
+.btn-outline{
+    color:#fff;
+    border:1px solid rgba(255,255,255,.6);
+}
+
+.btn-outline:hover{
+    background:#fff;
+    color:var(--dark);
+}
+
+/* INFO BAR */
+
+.info-bar{
+    margin-top:-48px;
+    position:relative;
+    z-index:5;
+    background:#fff;
+    box-shadow:0 12px 35px rgba(0,0,0,.1);
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+}
+
+.info-item{
+    text-align:center;
+    padding:28px 20px;
+    border-right:1px solid #e8e6df;
+}
+
+.info-item:last-child{
+    border-right:none;
+}
+
+.info-item strong{
+    display:block;
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    font-size:18px;
+    color:var(--dark);
+}
+
+.info-item span{
+    font-size:13px;
+    color:var(--text);
+}
+
+/* GENERAL */
+
+section{
+    padding:100px 0;
+}
+
+.label{
+    color:var(--green);
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+.section-title{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(38px,5vw,56px);
+    line-height:1.05;
+    color:var(--dark);
+    margin-bottom:20px;
+}
+
+.section-text{
+    color:var(--text);
+    max-width:680px;
+}
+
+/* ABOUT */
+
+.about{
+    background:#fff;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.about-image{
+    min-height:510px;
+
+    background:
+        linear-gradient(rgba(20,28,22,.12),rgba(20,28,22,.12)),
+        url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=85')
+        center/cover;
+}
+
+.about-content p{
+    color:var(--text);
+    margin:18px 0;
+}
+
+.values{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin:28px 0;
+}
+
+.value{
+    background:#f1f0e9;
+    padding:18px;
+    border-left:3px solid var(--green);
+}
+
+.value strong{
+    display:block;
+    color:var(--dark);
+    margin-bottom:3px;
+}
+
+.value span{
+    color:var(--text);
+    font-size:13px;
+}
+
+/* CLUB */
+
+.club{
+    background:#e9e8df;
+}
+
+.club-heading{
+    text-align:center;
+    margin-bottom:52px;
+}
+
+.club-heading .section-text{
+    margin:auto;
+}
+
+.club-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.club-card{
+    background:#fff;
+    padding:34px 28px;
+    border-top:4px solid var(--green);
+    transition:.25s;
+}
+
+.club-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(20,30,20,.09);
+}
+
+.club-number{
+    font-family:'Oswald',sans-serif;
+    font-size:34px;
+    color:#c5c6bd;
+    margin-bottom:15px;
+}
+
+.club-card h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:23px;
+    color:var(--dark);
+    margin-bottom:10px;
+}
+
+.club-card p{
+    font-size:14px;
+    color:var(--text);
+}
+
+/* COMMUNITY */
+
+.community{
+    background:var(--dark2);
+    color:#fff;
+}
+
+.community-grid{
+    display:grid;
+    grid-template-columns:1fr .9fr;
+    gap:70px;
+    align-items:center;
+}
+
+.community .section-title{
+    color:#fff;
+}
+
+.community p{
+    color:rgba(255,255,255,.72);
+    margin-bottom:24px;
+}
+
+.community-box{
+    border:1px solid rgba(255,255,255,.15);
+    padding:35px;
+    background:rgba(255,255,255,.04);
+}
+
+.community-box h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:28px;
+    margin-bottom:17px;
+}
+
+.community-list{
+    list-style:none;
+}
+
+.community-list li{
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    color:rgba(255,255,255,.78);
+}
+
+.community-list li:last-child{
+    border-bottom:none;
+}
+
+.community-list li::before{
+    content:"✓";
+    color:#d0aa65;
+    margin-right:9px;
+}
+
+/* CONTACT CTA */
+
+.cta{
+    text-align:center;
+    background:
+        linear-gradient(rgba(243,240,232,.94),rgba(243,240,232,.94)),
+        url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85')
+        center/cover;
+}
+
+.cta .section-text{
+    margin:0 auto 28px;
+}
+
+/* TECHNIZEN */
+
+.technizen{
+    background:#f7efe2;
+    padding:90px 0;
+    border-top:1px solid #e3d6c2;
+    border-bottom:1px solid #e3d6c2;
+}
+
+.tech-card{
+    background:#fff;
+    border:1px solid #ded1be;
+    padding:55px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 18px 50px rgba(50,35,20,.08);
+}
+
+.ribbon{
+    position:absolute;
+    right:-46px;
+    top:24px;
+    transform:rotate(38deg);
+    background:var(--dark);
+    color:#fff;
+    padding:8px 54px;
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:800;
+}
+
+.tech-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:60px;
+    align-items:center;
+}
+
+.tech-card h2{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(35px,5vw,55px);
+    line-height:1.03;
+    color:#28372c;
+    margin-bottom:20px;
+}
+
+.tech-card h2 span{
+    color:#ad7b3b;
+}
+
+.tech-card p{
+    color:#716a60;
+    margin-bottom:22px;
+}
+
+.price-box{
+    background:#f5eadb;
+    border-left:4px solid #bd893f;
+    padding:23px;
+    margin:25px 0;
+}
+
+.price-box small{
+    display:block;
+    color:#746a60;
+    font-size:12px;
+}
+
+.price{
+    color:#443124;
+    font-size:34px;
+    font-weight:900;
+}
+
+.price span{
+    font-size:14px;
+    font-weight:500;
+}
+
+.benefits{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+    margin:25px 0;
+}
+
+.benefit{
+    font-size:13px;
+    color:#49382a;
+    font-weight:600;
+}
+
+.benefit::before{
+    content:"✓";
+    color:#ae7b3e;
+    margin-right:7px;
+}
+
+.tech-side{
+    background:var(--dark);
+    color:#fff;
+    padding:40px;
+}
+
+.tech-side h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:30px;
+    margin-bottom:18px;
+}
+
+.tech-side p{
+    color:rgba(255,255,255,.72);
+}
+
+.tech-phone{
+    display:block;
+    color:#e0b86f;
+    font-size:23px;
+    font-weight:800;
+    margin:20px 0;
+}
+
+/* CONTACT */
+
+.contact{
+    background:#fff;
+}
+
+.contact-heading{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:45px;
+}
+
+.contact-card{
+    padding:40px;
+    background:var(--cream);
+}
+
+.contact-card h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:29px;
+    margin-bottom:25px;
+}
+
+.contact-row{
+    display:flex;
+    gap:14px;
+    margin:21px 0;
+}
+
+.contact-icon{
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    background:#e1e4da;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.contact-row strong{
+    display:block;
+    color:var(--dark);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.contact-row span,
+.contact-row a{
+    color:var(--text);
+    font-size:14px;
+}
+
+.map{
+    min-height:430px;
+    overflow:hidden;
+}
+
+.map iframe{
+    width:100%;
+    height:100%;
+    min-height:430px;
+    border:0;
+}
+
+/* FOOTER */
+
+footer{
+    background:#101512;
+    color:#fff;
+    padding-top:60px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:50px;
+    padding-bottom:45px;
+}
+
+footer h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:25px;
+    margin-bottom:14px;
+}
+
+footer h4{
+    color:#d2ae6d;
+    margin-bottom:15px;
+}
+
+footer p,
+footer li{
+    color:rgba(255,255,255,.6);
+    font-size:14px;
+}
+
+footer ul{
+    list-style:none;
+}
+
+footer li{
+    margin:8px 0;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12);
+    text-align:center;
+    padding:25px 10px;
+    color:rgba(255,255,255,.52);
+    font-size:13px;
+}
+
+.footer-bottom a{
+    color:#e0b86f;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:59px;
+    height:59px;
+    border-radius:50%;
+    background:#25d366;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    z-index:100;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+/* POPUP */
+
+.popup-overlay{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    background:rgba(8,12,10,.76);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.popup{
+    width:100%;
+    max-width:540px;
+    background:#fff;
+    padding:42px;
+    text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+
+.popup-logo{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:28px;
+    color:var(--dark);
+    margin-bottom:15px;
+}
+
+.popup h2{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:31px;
+    color:var(--dark);
+    margin-bottom:12px;
+}
+
+.popup p{
+    color:var(--text);
+    font-size:14px;
+    margin-bottom:11px;
+}
+
+.popup strong{
+    color:var(--dark);
+}
+
+.popup-link{
+    display:inline-block;
+    color:#ad7939;
+    font-weight:800;
+    margin:7px 0 18px;
+}
+
+.popup-button{
+    width:100%;
+    border:none;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+        min-height:650px;
+    }
+
+    .hero h1{
+        font-size:53px;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .info-item{
+        border-right:none;
+        border-bottom:1px solid #e8e6df;
+    }
+
+    .info-item:last-child{
+        border-bottom:none;
+    }
+
+    .about-grid,
+    .community-grid,
+    .tech-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .about-image{
+        min-height:390px;
+    }
+
+    .club-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+}
+
+@media(max-width:560px){
+
+    section{
+        padding:70px 0;
+    }
+
+    .container{
+        width:92%;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .buttons .btn{
+        width:100%;
+    }
+
+    .club-grid{
+        grid-template-columns:1fr;
+    }
+
+    .values,
+    .benefits{
+        grid-template-columns:1fr;
+    }
+
+    .tech-card{
+        padding:35px 24px;
+    }
+
+    .tech-side{
+        padding:30px;
+    }
+
+    .popup{
+        padding:30px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SAMPLE WEBSITE POPUP -->
+<div class="popup-overlay" id="popup">
+
+    <div class="popup">
+
+        <div class="popup-logo">
+            Technizen Solutions
+        </div>
+
+        <h2>Sample Website Concept</h2>
+
+        <p>
+            This website is a sample concept created for
+            <strong>Ravenshoe / Mount Garnet Rifle Club</strong>
+            by Technizen Solutions.
+        </p>
+
+        <p>
+            Want a professional website like this for your club or
+            organisation? We can create a customised website for you.
+        </p>
+
+        <a href="https://technizen.com.au/promo"
+           target="_blank"
+           class="popup-link">
+            technizen.com.au
+        </a>
+
+        <p>
+            WhatsApp:
+            <strong>+61 3 4236 1236</strong>
+        </p>
+
+        <p style="font-size:12px;">
+            © 2026 Technizen Solutions. All rights reserved.
+        </p>
+
+        <button class="btn btn-primary popup-button"
+                onclick="closePopup()">
+            Continue to Website
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- NAVIGATION -->
+<nav>
+
+    <div class="container nav-inner">
+
+        <div class="logo">
+            Ravenshoe / Mount Garnet
+            <span>Rifle Club · Ravenshoe QLD</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#about">About</a>
+            <a href="#club">The Club</a>
+            <a href="#contact">Contact</a>
+
+            <a href="mailto:rc.ravenshoe@gmail.com"
+               class="nav-contact">
+                Email Us
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+<header class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Ravenshoe · Mount Garnet · Queensland
+            </div>
+
+            <h1>
+                Community.<br>
+                Discipline.<br>
+                Respect.
+            </h1>
+
+            <p>
+                Welcome to the Ravenshoe / Mount Garnet Rifle Club —
+                a local sporting club serving members and the wider
+                community from Ravenshoe, Queensland.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#about"
+                   class="btn btn-primary">
+                    Discover The Club
+                </a>
+
+                <a href="#contact"
+                   class="btn btn-outline">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- INFO BAR -->
+<div class="container info-bar">
+
+    <div class="info-grid">
+
+        <div class="info-item">
+            <strong>Local Club</strong>
+            <span>Ravenshoe / Mount Garnet</span>
+        </div>
+
+        <div class="info-item">
+            <strong>Community Focus</strong>
+            <span>Sport · Membership · Community</span>
+        </div>
+
+        <div class="info-item">
+            <strong>Our Location</strong>
+            <span>311 Cemetery Rd, Ravenshoe</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image"></div>
+
+        <div class="about-content">
+
+            <div class="label">
+                About The Club
+            </div>
+
+            <h2 class="section-title">
+                A local club built around sport and community.
+            </h2>
+
+            <p>
+                Ravenshoe / Mount Garnet Rifle Club is a local sporting
+                club located at Cemetery Road in Ravenshoe, Queensland.
+            </p>
+
+            <p>
+                The club provides a community environment for members
+                interested in organised sporting activities, participation
+                and responsible club culture.
+            </p>
+
+            <div class="values">
+
+                <div class="value">
+                    <strong>Community</strong>
+                    <span>
+                        Connecting local members and participants.
+                    </span>
+                </div>
+
+                <div class="value">
+                    <strong>Respect</strong>
+                    <span>
+                        Promoting responsible club participation.
+                    </span>
+                </div>
+
+                <div class="value">
+                    <strong>Discipline</strong>
+                    <span>
+                        Encouraging a focused sporting environment.
+                    </span>
+                </div>
+
+                <div class="value">
+                    <strong>Participation</strong>
+                    <span>
+                        Supporting an active club community.
+                    </span>
+                </div>
+
+            </div>
+
+            <a href="#contact"
+               class="btn btn-primary">
+                Contact The Club
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CLUB -->
+<section class="club" id="club">
+
+    <div class="container">
+
+        <div class="club-heading">
+
+            <div class="label">
+                Club Experience
+            </div>
+
+            <h2 class="section-title">
+                More Than A Sporting Club.
+            </h2>
+
+            <p class="section-text">
+                A strong club is built through its members, its values
+                and its connection with the local community.
+            </p>
+
+        </div>
+
+
+        <div class="club-grid">
+
+            <div class="club-card">
+
+                <div class="club-number">
+                    01
+                </div>
+
+                <h3>
+                    Club Community
+                </h3>
+
+                <p>
+                    A local environment where members can connect,
+                    participate and share an interest in organised
+                    sporting activities.
+                </p>
+
+            </div>
+
+
+            <div class="club-card">
+
+                <div class="club-number">
+                    02
+                </div>
+
+                <h3>
+                    Responsible Participation
+                </h3>
+
+                <p>
+                    A strong focus on responsible behaviour, club
+                    expectations and respect for fellow members.
+                </p>
+
+            </div>
+
+
+            <div class="club-card">
+
+                <div class="club-number">
+                    03
+                </div>
+
+                <h3>
+                    Club Membership
+                </h3>
+
+                <p>
+                    Stay connected with the club and learn more about
+                    membership, activities and club information.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMMUNITY -->
+<section class="community">
+
+    <div class="container community-grid">
+
+        <div>
+
+            <div class="label" style="color:#d1aa66;">
+                Club Values
+            </div>
+
+            <h2 class="section-title">
+                A responsible approach to club life.
+            </h2>
+
+            <p>
+                Sporting clubs thrive when members share a commitment
+                to respect, responsibility and a positive community
+                environment.
+            </p>
+
+            <a href="mailto:rc.ravenshoe@gmail.com"
+               class="btn btn-primary">
+                Email The Club
+            </a>
+
+        </div>
+
+
+        <div class="community-box">
+
+            <h3>
+                What Matters Here
+            </h3>
+
+            <ul class="community-list">
+
+                <li>
+                    Respect for fellow members
+                </li>
+
+                <li>
+                    Responsible club participation
+                </li>
+
+                <li>
+                    Strong community connection
+                </li>
+
+                <li>
+                    Organised sporting environment
+                </li>
+
+                <li>
+                    Positive club culture
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+
+    <div class="container">
+
+        <div class="label">
+            Get In Touch
+        </div>
+
+        <h2 class="section-title">
+            Interested in the club?
+        </h2>
+
+        <p class="section-text">
+            Contact Ravenshoe / Mount Garnet Rifle Club for current
+            information about the club, membership and activities.
+        </p>
+
+        <div class="buttons"
+             style="justify-content:center;">
+
+            <a href="mailto:rc.ravenshoe@gmail.com"
+               class="btn btn-primary">
+                Email The Club
+            </a>
+
+            <a href="#contact"
+               class="btn"
+               style="background:var(--dark);color:#fff;">
+                Find Us
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNIZEN PROMOTION -->
+<section class="technizen">
+
+    <div class="container">
+
+        <div class="tech-card">
+
+            <div class="ribbon">
+                WEBSITE OFFER
+            </div>
+
+            <div class="tech-grid">
+
+                <div>
+
+                    <div class="label">
+                        Technizen Solutions
+                    </div>
+
+                    <h2>
+                        LOVE THIS WEBSITE?<br>
+                        <span>
+                            We Can Build A Similar Or Even Better Website For You.
+                        </span>
+                    </h2>
+
+                    <p>
+                        Give your club, organisation or local business
+                        a professional online presence with a website
+                        designed around your identity and audience.
+                    </p>
+
+                    <div class="price-box">
+
+                        <small>
+                            Single Page Website
+                        </small>
+
+                        <div class="price">
+                            A$299
+                            <span>for the first year</span>
+                        </div>
+
+                        <small>
+                            Renewal 60% OFF
+                        </small>
+
+                    </div>
+
+
+                    <div class="benefits">
+
+                        <div class="benefit">
+                            Your own .com.au domain
+                        </div>
+
+                        <div class="benefit">
+                            Professional online identity
+                        </div>
+
+                        <div class="benefit">
+                            Mobile-friendly website
+                        </div>
+
+                        <div class="benefit">
+                            24×7 online presence
+                        </div>
+
+                        <div class="benefit">
+                            Membership enquiries
+                        </div>
+
+                        <div class="benefit">
+                            Event & club information
+                        </div>
+
+                        <div class="benefit">
+                            Better online visibility
+                        </div>
+
+                        <div class="benefit">
+                            Build trust & credibility
+                        </div>
+
+                    </div>
+
+
+                    <a href="https://technizen.com.au/promo"
+                       target="_blank"
+                       class="btn btn-primary">
+                        Get Your Website
+                    </a>
+
+                </div>
+
+
+                <div class="tech-side">
+
+                    <h3>
+                        Your Club Deserves To Be Online.
+                    </h3>
+
+                    <p>
+                        A professional website gives members and visitors
+                        an easy place to discover your organisation,
+                        contact you and learn about your activities.
+                    </p>
+
+                    <span class="tech-phone">
+                        +61 3 4236 1236
+                    </span>
+
+                    <a href="https://wa.me/61342361236"
+                       target="_blank"
+                       class="btn btn-primary">
+                        WhatsApp Technizen
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="contact-heading">
+
+            <div class="label">
+                Contact & Location
+            </div>
+
+            <h2 class="section-title">
+                Find The Ravenshoe / Mount Garnet Rifle Club.
+            </h2>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+
+                <h3>
+                    Ravenshoe / Mount Garnet Rifle Club
+                </h3>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-icon">
+                        📍
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Address
+                        </strong>
+
+                        <span>
+                            311 Cemetery Rd,<br>
+                            Ravenshoe QLD 4888,<br>
+                            Australia
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-icon">
+                        ✉
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Email
+                        </strong>
+
+                        <a href="mailto:rc.ravenshoe@gmail.com">
+                            rc.ravenshoe@gmail.com
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-icon">
+                        ☎
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Phone
+                        </strong>
+
+                        <a href="tel:+61477414811">
+                            +61 477 414 811
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <br>
+
+                <a href="https://www.google.com/maps/place/Ravenshoe%2FMount+Garnet+Rifle+Club/@-17.6147433,145.4793297,16z"
+                   target="_blank"
+                   class="btn btn-primary">
+                    Open Google Maps
+                </a>
+
+            </div>
+
+
+            <div class="map">
+
+                <iframe
+                    src="https://www.google.com/maps?q=Ravenshoe%2FMount+Garnet+Rifle+Club,+311+Cemetery+Rd,+Ravenshoe+QLD+4888,+Australia&output=embed"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3>
+                    Ravenshoe / Mount Garnet Rifle Club
+                </h3>
+
+                <p>
+                    A local sporting club based in Ravenshoe,
+                    Queensland, with a focus on community,
+                    responsible participation and club culture.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Visit
+                </h4>
+
+                <ul>
+                    <li>311 Cemetery Rd</li>
+                    <li>Ravenshoe QLD 4888</li>
+                    <li>Queensland, Australia</li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Contact
+                </h4>
+
+                <ul>
+
+                    <li>
+                        <a href="tel:+61477414811">
+                            +61 477 414 811
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="mailto:rc.ravenshoe@gmail.com">
+                            rc.ravenshoe@gmail.com
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom" id="v06g55">
+
+            This sample website was developed by
+            <a href="https://technizen.in/">
+                Technizen Solutions
+            </a>.
+
+            <br><br>
+
+            Want a website like this for your business?
+            Contact Technizen Solutions.
+
+            <br><br>
+
+            © 2026 Technizen Solutions · Sample Website Concept
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- TECHNIZEN WHATSAPP -->
+<a class="whatsapp"
+   href="https://wa.me/61342361236"
+   target="_blank"
+   aria-label="Contact Technizen Solutions on WhatsApp">
+    ☎
+</a>
+
+
+<script>
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
